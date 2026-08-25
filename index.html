@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abbey &amp; Co Associates | Accountants, Bolton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#006600;
+    --green-light:#0B8A0B;
+    --green-dark:#003D0F;
+    --paper:#FAFAF8;
+    --card:#FFFFFF;
+    --line:#E7E5DE;
+    --ink:#141812;
+    --ink-soft:#5B5F57;
+    --lime:#E8F5DC;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800;
+    margin:0;
+    letter-spacing:-0.02em;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,248,0.82);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{width:38px; height:38px; border-radius:9px;}
+  .brand .word{font-weight:800; font-size:1.05rem; letter-spacing:-0.01em; line-height:1.1;}
+  .brand .word span{display:block; font-weight:500; font-size:0.68rem; color:var(--ink-soft); letter-spacing:0.02em;}
+
+  nav ul{list-style:none; display:flex; gap:30px; margin:0; padding:0;}
+  nav a{
+    text-decoration:none; font-size:0.9rem; font-weight:600;
+    color:var(--ink); opacity:0.6; transition:opacity .15s ease;
+  }
+  nav a:hover{opacity:1;}
+  .nav-cta{
+    display:inline-block; background:var(--green); color:#fff !important;
+    padding:11px 20px; border-radius:100px; font-size:0.86rem; font-weight:700;
+    text-decoration:none; opacity:1 !important;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .nav-cta:hover{background:var(--green-dark); transform:translateY(-1px);}
+
+  .hero{
+    max-width:1200px; margin:0 auto;
+    padding:88px 28px 60px;
+    display:grid; grid-template-columns:1fr; gap:20px;
+    text-align:center;
+  }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--lime); color:var(--green-dark);
+    padding:8px 16px; border-radius:100px;
+    font-size:0.82rem; font-weight:700;
+    margin:0 auto 26px;
+  }
+  .hero-badge .dot{width:7px; height:7px; border-radius:50%; background:var(--green); display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.02;
+    color:var(--ink);
+    max-width:16ch; margin:0 auto;
+  }
+  .hero h1 .accent{color:var(--green);}
+  .hero p.lede{
+    font-size:1.15rem; line-height:1.6; color:var(--ink-soft);
+    max-width:46ch; margin:26px auto 34px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+  .btn-primary{
+    background:var(--green); color:#fff; text-decoration:none;
+    padding:16px 30px; border-radius:100px; font-weight:700; font-size:0.98rem;
+    display:inline-block; transition:background .15s ease, transform .15s ease;
+  }
+  .btn-primary:hover{background:var(--green-dark); transform:translateY(-1px);}
+  .btn-ghost{
+    color:var(--ink); text-decoration:none;
+    padding:16px 30px; border-radius:100px; font-weight:700; font-size:0.98rem;
+    display:inline-block; border:1.5px solid var(--line);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .btn-ghost:hover{border-color:var(--green); background:var(--card);}
+
+  .stats{
+    max-width:1200px; margin:56px auto 0; padding:0 28px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:20px;
+    overflow:hidden;
+  }
+  .stat{background:var(--card); padding:30px 24px; text-align:center;}
+  .stat .num{font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:1.9rem; color:var(--green);}
+  .stat .lbl{font-size:0.8rem; color:var(--ink-soft); margin-top:6px; font-weight:600;}
+
+  section.block{max-width:1200px; margin:0 auto; padding:110px 28px;}
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .eyebrow{
+    font-size:0.82rem; font-weight:700; color:var(--green);
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; display:block;
+  }
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem); color:var(--ink);}
+  .section-head p{color:var(--ink-soft); font-size:1.05rem; line-height:1.6; margin-top:16px;}
+
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .service-card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:32px 28px;
+    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .service-card:hover{
+    border-color:var(--green); transform:translateY(-3px);
+    box-shadow:0 20px 40px -24px rgba(0,102,0,0.25);
+  }
+  .service-card .icon{
+    width:44px; height:44px; border-radius:12px; background:var(--lime);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+    color:var(--green); font-weight:800; font-size:1.05rem;
+  }
+  .service-card h3{font-size:1.08rem; margin-bottom:10px;}
+  .service-card p{margin:0; color:var(--ink-soft); font-size:0.92rem; line-height:1.55;}
+  .service-card .freq{
+    display:inline-block; margin-top:16px; font-size:0.76rem; font-weight:700;
+    color:var(--green); background:var(--lime); padding:4px 10px; border-radius:100px;
+  }
+
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  .about-visual{
+    background:var(--green); border-radius:24px; aspect-ratio:1/1;
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-visual img{width:46%; filter:drop-shadow(0 20px 40px rgba(0,0,0,0.25));}
+  .about-copy h2{font-size:clamp(1.8rem,3vw,2.3rem); margin-bottom:20px; color:var(--ink);}
+  .about-copy p{color:var(--ink-soft); line-height:1.7; font-size:1.04rem; margin-bottom:18px;}
+  .about-copy p:last-child{margin-bottom:0;}
+
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .why-item{padding:6px 0;}
+  .why-item .num{
+    font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:var(--green);
+    font-weight:500; margin-bottom:14px; display:block;
+  }
+  .why-item h3{font-size:1.12rem; margin-bottom:10px;}
+  .why-item p{margin:0; font-size:0.94rem; color:var(--ink-soft); line-height:1.6;}
+
+  .cta-block{
+    background:var(--green); border-radius:28px; padding:70px 56px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .cta-block::after{
+    content:""; position:absolute; right:-60px; top:-60px;
+    width:280px; height:280px; border-radius:50%;
+    background:rgba(255,255,255,0.06);
+  }
+  .cta-block h2{font-size:clamp(1.9rem,3.4vw,2.5rem); color:#fff; margin-bottom:16px; position:relative;}
+  .cta-block p{color:rgba(255,255,255,0.78); font-size:1.02rem; line-height:1.6; max-width:42ch; position:relative;}
+  .contact-card{
+    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18);
+    border-radius:18px; padding:28px; position:relative;
+  }
+  .contact-row{
+    display:flex; justify-content:space-between; padding:13px 0;
+    border-bottom:1px solid rgba(255,255,255,0.14);
+    font-size:0.92rem; gap:16px;
+  }
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .label{color:rgba(255,255,255,0.6);}
+  .contact-row .val{font-family:'IBM Plex Mono',monospace; color:#fff; text-align:right;}
+  .cta-block .btn-primary{background:#fff; color:var(--green-dark); margin-top:20px; width:100%; text-align:center;}
+  .cta-block .btn-primary:hover{background:var(--lime);}
+
+  footer{
+    max-width:1200px; margin:0 auto; padding:40px 28px 60px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    font-size:0.84rem; color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+  footer .fbrand{display:flex; align-items:center; gap:10px; font-weight:700; color:var(--ink);}
+  footer .fbrand img{width:26px; height:26px; border-radius:6px;}
+
+  @media (max-width: 900px){
+    nav ul{display:none;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .services-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .cta-block{grid-template-columns:1fr; padding:44px 28px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <img src="abbey-logo.png" alt="Abbey & Co logo">
+      <div class="word">Abbey &amp; Co<span>Chartered Accountants</span></div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#why">Why us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">Book a call</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Bolton's local accountants since 2003</div>
+  <h1>Accounting that's <span class="accent">actually</span> straightforward.</h1>
+  <p class="lede">Bookkeeping, tax and payroll handled properly — with fixed fees, fast answers, and a real person on the phone.</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-primary">Get a free consultation</a>
+    <a href="#services" class="btn-ghost">See our services</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">20+</div><div class="lbl">Years in Bolton</div></div>
+    <div class="stat"><div class="num">Fixed</div><div class="lbl">Fee packages</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">On-time filings</div></div>
+    <div class="stat"><div class="num">1:1</div><div class="lbl">Dedicated contact</div></div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="section-head">
+    <span class="eyebrow">Services</span>
+    <h2>Everything the taxman asks for, sorted.</h2>
+    <p>From day-to-day bookkeeping to year-end accounts and tax planning — one firm, one point of contact, no jargon.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon">Bk</div>
+      <h3>Bookkeeping</h3>
+      <p>Weekly or monthly bookkeeping so your records stay accurate and ready whenever you need them.</p>
+      <span class="freq">Ongoing</span>
+    </div>
+    <div class="service-card">
+      <div class="icon">SA</div>
+      <h3>Self assessment &amp; personal tax</h3>
+      <p>Sole trader and personal tax returns filed correctly and on time, with allowances claimed properly.</p>
+      <span class="freq">Annual</span>
+    </div>
+    <div class="service-card">
+      <div class="icon">Ltd</div>
+      <h3>Limited company accounts</h3>
+      <p>Statutory accounts and Corporation Tax handled end to end, including Companies House filings.</p>
+      <span class="freq">Annual</span>
+    </div>
+    <div class="service-card">
+      <div class="icon">VAT</div>
+      <h3>VAT returns</h3>
+      <p>Quarterly VAT prepared and submitted, with advice on the scheme that actually suits your business.</p>
+      <span class="freq">Quarterly</span>
+    </div>
+    <div class="service-card">
+      <div class="icon">Pr</div>
+      <h3>Payroll &amp; CIS</h3>
+      <p>Payroll runs, payslips and CIS deductions handled reliably, whatever your pay schedule.</p>
+      <span class="freq">Ongoing</span>
+    </div>
+    <div class="service-card">
+      <div class="icon">Bp</div>
+      <h3>Business planning &amp; advice</h3>
+      <p>Forecasts, budgets and straight-talking advice when you're growing, borrowing, or taking stock.</p>
+      <span class="freq">As needed</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <img src="abbey-logo.png" alt="Abbey & Co logo">
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">About us</span>
+      <h2>A Bolton firm, for Bolton businesses.</h2>
+      <p>Abbey &amp; Co has worked from Abbey House on Lever Street for over two decades, through the same changes in tax law as the clients we look after.</p>
+      <p>We work with sole traders, small limited companies and growing local businesses who want an accountant who picks up the phone — not a portal that goes quiet after January.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="section-head center">
+    <span class="eyebrow">Why Abbey &amp; Co</span>
+    <h2>What you actually get</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="num">01</span>
+      <h3>One accountant, not a queue</h3>
+      <p>You deal with the same person each time — no re-explaining your business every quarter.</p>
+    </div>
+    <div class="why-item">
+      <span class="num">02</span>
+      <h3>No surprise invoices</h3>
+      <p>Fixed-fee packages agreed up front, so a phone call for advice never turns into a bill.</p>
+    </div>
+    <div class="why-item">
+      <span class="num">03</span>
+      <h3>Nothing missed, ever</h3>
+      <p>VAT, payroll and self-assessment dates tracked for you, so filings go in on time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="cta-block">
+    <div>
+      <h2>Let's look at your numbers.</h2>
+      <p>Book a free, no-obligation consultation — in person at Lever Street, or over the phone.</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-row"><span class="label">Phone</span><span class="val">01204 386305</span></div>
+      <div class="contact-row"><span class="label">Address</span><span class="val">Abbey House,<br>270–272 Lever St,<br>Bolton BL3 6PD</span></div>
+      <div class="contact-row"><span class="label">Hours</span><span class="val">Mon–Fri, 9–5</span></div>
+      <a href="tel:01204386305" class="btn-primary">Call to book</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand"><img src="abbey-logo.png" alt="Abbey & Co logo">Abbey &amp; Co Associates</div>
+  <div>© Abbey &amp; Co — prototype concept, not the live site</div>
+</footer>
+
+</body>
+</html>
